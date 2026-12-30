@@ -5,6 +5,7 @@ import NavWidget from "./NavWidget";
 import { usePathname, useRouter } from "next/navigation";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
+import CityLink from "../../CityLink";
 
 export default function DesktopNav({ handleNav, currentSection }) {
   const pathname = usePathname();
@@ -80,7 +81,6 @@ export default function DesktopNav({ handleNav, currentSection }) {
   return (
     <header className={styles.wrap}>
       <div className={styles.inner}>
-        
         {/*Desktop Nav */}
         <nav className={styles.nav}>
           <button
@@ -139,7 +139,7 @@ export default function DesktopNav({ handleNav, currentSection }) {
             Contact
           </button>
 
-          <button
+          {/* <button
             onClick={handlePathChange}
             className={styles.link}
             style={{
@@ -148,12 +148,23 @@ export default function DesktopNav({ handleNav, currentSection }) {
             }}
           >
             Paris
-          </button>
+          </button> */}
+          <CityLink href="/paris" city="paris">
+            <button
+              className={styles.link}
+              id={styles.londonLink}
+              style={{
+                color,
+                "--color": color,
+              }}
+            >
+              Paris
+            </button>
+          </CityLink>
         </nav>
 
         {/*Mobile Nav */}
         <NavWidget handleNav={handleNav} />
-
 
         {/* Logo Wrap */}
         <div className={styles.logoWrap}>
@@ -184,7 +195,6 @@ export default function DesktopNav({ handleNav, currentSection }) {
             />
           </Link>
         </div>
-
       </div>
     </header>
   );

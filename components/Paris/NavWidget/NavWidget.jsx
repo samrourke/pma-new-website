@@ -2,11 +2,12 @@
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import styles from "./NavWidget.module.css";
-import CityLink from "../../CityLink";
 import Link from "next/link";
 import gsap from "gsap";
 import Image from "next/image";
+import CityLink from "../../CityLink";
 import { usePathname } from "next/navigation";
+import useResponsiveWidth from "../../ResponsiveWidth/ResponsiveWidth";
 
 export default function NavWidget({ handleNav }) {
   const [open, setOpen] = useState(false);
@@ -15,6 +16,12 @@ export default function NavWidget({ handleNav }) {
   const panelRef = useRef(null);
   const tlRef = useRef(null);
   const pathname = usePathname();
+  const breakpoint = 900;
+  const [width, setWidth] = useState(0);
+
+  const filter =
+    "brightness(0) saturate(100%) invert(35%) sepia(50%) saturate(1724%) hue-rotate(329deg) brightness(92%) contrast(107%)";
+  const [logoFilter, setLogoFilter] = useState("none");
 
   const internalLinks = [
     {
@@ -31,7 +38,7 @@ export default function NavWidget({ handleNav }) {
     },
   ];
 
-  const links = [{ label: "contact", href: "#paris-contact" }];
+  const links = [{ label: "contact", href: "#london-contact" }];
 
   function onLinkClick(link) {
     setOpen(false);
@@ -46,6 +53,8 @@ export default function NavWidget({ handleNav }) {
       : pathname === "/paris"
         ? "var(--paris)"
         : "var(--offWhite)";
+
+  const accentColor = pathname === "/paris" ? "var(--paris)" : "var(--london)";
 
   useEffect(() => {
     if (open) document.body.style.overflow = "hidden";
@@ -93,6 +102,9 @@ export default function NavWidget({ handleNav }) {
 
   useEffect(() => {
     const sections = document.querySelectorAll("[data-nav-theme]");
+    const darkThemeSections = Array.from(sections).filter(
+      (s) => s.dataset.navTheme === "dark",
+    );
     if (!sections.length) return;
 
     const observer = new IntersectionObserver(
@@ -102,21 +114,47 @@ export default function NavWidget({ handleNav }) {
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
 
         if (visible) {
-          const nextTheme = visible.target.getAttribute("data-nav-theme");
-          if (nextTheme) setTheme(nextTheme);
+          // setColor("var(--london)");
+          setTheme("dark");
+          setLogoFilter(filter);
+        } else {
+          setTheme("light");
+          setLogoFilter("none");
         }
       },
       {
         root: null,
-        rootMargin: "-10% 0px -75% 0px",
+        rootMargin: "-20% 0px -60% 0px", // more forgiving
         threshold: 0,
       },
     );
 
-    sections.forEach((section) => observer.observe(section));
+    darkThemeSections.forEach((section) => observer.observe(section));
 
     return () => observer.disconnect();
   }, [pathname]);
+
+  /* Responsive show/hide on resize */
+
+  useEffect(() => {
+    const handleResize = () => setWidth(window.innerWidth);
+    handleResize();
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
+
+  useEffect(() => {
+    if (width > breakpoint) {
+      document
+        .getElementById("nav-widget")
+        ?.style.setProperty("display", "none");
+      setOpen(false);
+    } else {
+      document
+        .getElementById("nav-widget")
+        ?.style.setProperty("display", "block");
+    }
+  }, [width, breakpoint]);
 
   useLayoutEffect(() => {
     const wrap = wrapRef.current;
@@ -162,8 +200,12 @@ export default function NavWidget({ handleNav }) {
       const tl = gsap.timeline({
         paused: true,
         defaults: { ease: "power3.out" },
+        onUpdate: () => {
+          setLogoFilter(filter);
+        },
         onReverseComplete: () => {
           gsap.set(panel, { autoAlpha: 0 });
+          setLogoFilter("none");
         },
       });
 
@@ -221,20 +263,26 @@ export default function NavWidget({ handleNav }) {
   }, [open]);
 
   return (
-    <div ref={wrapRef} className={styles.wrap}>
-      <button
-        className={`${styles[theme]} ${styles.toggle} ${open ? styles.open : ""}`}
-        onClick={() => setOpen((v) => !v)}
-        aria-label={open ? "Close menu" : "Open menu"}
-        aria-expanded={open}
-        type="button"
-        ref={toggleRef}
-      >
-        <span className={`${styles[theme]} ${styles.icon}`} aria-hidden="true">
-          <span style={{ "--open-color": toggleOpenColor }} />
-          <span style={{ "--open-color": toggleOpenColor }} />
-        </span>
-      </button>
+    <div ref={wrapRef} className={styles.widgetWrap} id="nav-widget">
+      <div className={styles.buttonWrap}>
+        {" "}
+        <button
+          className={`${styles[theme]} ${styles.toggle} ${open ? styles.open : ""}`}
+          onClick={() => setOpen((v) => !v)}
+          aria-label={open ? "Close menu" : "Open menu"}
+          aria-expanded={open}
+          type="button"
+          ref={toggleRef}
+        >
+          <span
+            className={`${styles[theme]} ${styles.icon}`}
+            aria-hidden="true"
+          >
+            <span style={{ "--open-color": toggleOpenColor }} />
+            <span style={{ "--open-color": toggleOpenColor }} />
+          </span>
+        </button>
+      </div>
 
       <div
         ref={panelRef}
@@ -256,6 +304,21 @@ export default function NavWidget({ handleNav }) {
         </div>
 
         <nav className={styles.nav}>
+          <button
+            className={`${styles.item}`}
+            onClick={() => {
+              const el = document.getElementById("london-about");
+              if (el) {
+                el.scrollIntoView({ behavior: "smooth" });
+                setOpen(false);
+              }
+
+              // keep URL in sync
+              window.history.pushState(null, "", "#london-about");
+            }}
+          >
+            About
+          </button>
           {internalLinks.map((link, i) => {
             return (
               <button
@@ -267,14 +330,26 @@ export default function NavWidget({ handleNav }) {
               </button>
             );
           })}
-          <CityLink href="/london" city="london">
-            <button id={styles.londonLink} className={styles.item}>
-              London
+          <CityLink href="/paris" city="paris">
+            <button id={styles.parisLink} className={styles.item}>
+              Paris
             </button>
           </CityLink>
-          <Link className={`${styles.item}`} href="#paris-contact">
+          <button
+            className={`${styles.item}`}
+            onClick={() => {
+              const el = document.getElementById("london-contact");
+              if (el) {
+                el.scrollIntoView({ behavior: "smooth" });
+                setOpen(false);
+              }
+
+              // keep URL in sync
+              window.history.pushState(null, "", "#london-contact");
+            }}
+          >
             Contact
-          </Link>
+          </button>
         </nav>
         <div className={styles.socialDiv}>
           <a

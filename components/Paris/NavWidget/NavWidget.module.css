@@ -1,20 +1,38 @@
-.wrap {
+.widgetWrap {
   position: fixed;
   inset: 0;
   z-index: 10;
   pointer-events: none;
+  display: none;
+ 
+}
+
+/*LOGO*/
+
+.logoVideo{
+  position: fixed;
+  top:3rem;
+  right:var(--padding-leftright);
+  transform: translateY(-50%);
+  display: none;
+  z-index: 999;
 }
 
 /* TOGGLE */
-
-.toggle {
+.buttonWrap{
   position: fixed;
-  top: var(--padding-leftright);
-  right: var(--padding-leftright);
+  display: flex;
+  align-items: center;
+ left: var(--padding-leftright);
+ top:3rem;
+  height:1px;
+  width:100vw;
   z-index: 10;
- 
-
-  display: inline-flex;
+  overflow: visible;
+}
+.toggle {
+  
+  top: var(--padding-leftright);
   align-items: center;
   gap: 10px;
 
@@ -35,6 +53,7 @@
     color 0.2s ease,
     border-color 0.2s ease,
     transform 0.2s ease;
+      
 }
 
 .toggle:hover, .toggle:focus {
@@ -48,8 +67,8 @@
 }
 
 .toggle.dark{
-  border: 1px solid var(--ink);
-  color: var(--ink);
+  border: 1px solid var(--london);
+  color: var(--london);
 }
 
 .toggle.open{
@@ -142,6 +161,7 @@
   visibility: hidden;
   pointer-events: none;
 
+
 }
 
 .isOpen {
@@ -204,12 +224,12 @@
 }
 
 .item:hover{
-  color:var(--paris);
+  color:var(--london);
 }
 
 
-#londonLink:hover{
-  color:var(--london);
+#parisLink:hover{
+  color:var(--paris);
 }
 
 
@@ -266,7 +286,17 @@
 
 /* MOBILE */
 
-@media (max-width: 768px) {
+@media (max-width: 900px) {
+
+
+
+   .widgetWrap {
+    display: block;
+  }
+
+  .logoVideo{
+    display: block;
+  }
 
 .panel {
   position: fixed;
@@ -320,3 +350,5 @@
     animation: none !important;
   }
 }
+
+

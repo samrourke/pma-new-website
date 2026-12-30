@@ -6,8 +6,8 @@ import ScrollTrigger from "gsap/ScrollTrigger";
 import gsap from "gsap";
 
 import Link from "next/link";
-import NavWidget from "../../../components/London/NavWidget/NavWidget";
-import DesktopNav from "../../../components/London/NavWidget/DesktopNav";
+
+import DesktopNav from "../../../components/Paris/NavWidget/DesktopNav";
 
 import { transitionStore } from "../../../components/PageTransition/transitionstore";
 
@@ -201,7 +201,6 @@ export default function London() {
   }, []);
 
   const handleHeroNav = (panelId) => {
-  
     whatRef.current?.goToPanel(panelId);
   };
 

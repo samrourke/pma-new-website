@@ -1,0 +1,46 @@
+.transition {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  /* visibility: hidden; */
+  pointer-events: none;
+}
+
+/* --wave is set to the next page's colour on each click */
+.color {
+
+  fill: var(--wave, var(--tide));
+}
+
+
+.city {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(3rem, 10vw, 8rem);
+  letter-spacing: 0.1em;
+  height:100vh;
+  width:100vw;
+  z-index: 99999;
+  pointer-events: none;
+}
+
+.word{
+  color: var(--offWhite);
+  font-size: var(--fs-h1);
+  font-family: var(--font-gravity), sans-serif;
+  opacity: 0;
+  will-change: opacity;
+  text-transform: uppercase;
+}
+
+.ident{
+  opacity: 0;
+   will-change: opacity, transform;
+  backface-visibility: hidden;
+  transform: translateZ(0);
+  width:100vw;
+}
