@@ -5,15 +5,7 @@ import gsap from "gsap";
 import { useRouter } from "next/navigation";
 import styles from "./simplePage.module.css";
 import { transitionStore } from "../PageTransition/transitionstore";
-
-const CITY_ASSETS = {
-  london: {
-    preview: "/video/clip_02.mp4",
-  },
-  paris: {
-    preview: "/video/clip_04.mp4",
-  },
-};
+import { getLocations } from "@/config/locations";
 
 export default function GatewayTitleSimple() {
   const router = useRouter();
@@ -59,8 +51,6 @@ export default function GatewayTitleSimple() {
       window.removeEventListener("mousemove", handleMouseMove);
     };
   }, []);
-
-  console.log(activeCity);
 
   useLayoutEffect(() => {
     const ctx = gsap.context(() => {
@@ -377,7 +367,7 @@ export default function GatewayTitleSimple() {
           <video
             ref={londonVideoRef}
             className={styles.hoverVideo}
-            src={CITY_ASSETS.london.preview}
+            src={getLocations("london").hero.video}
             autoPlay
             muted
             loop
@@ -393,7 +383,7 @@ export default function GatewayTitleSimple() {
           <video
             ref={parisVideoRef}
             className={styles.hoverVideo}
-            src={CITY_ASSETS.paris.preview}
+            src={getLocations("paris").hero.video}
             autoPlay
             muted
             loop

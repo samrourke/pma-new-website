@@ -2,7 +2,7 @@ import Link from "next/link";
 import styles from "./page.module.css";
 
 export const metadata = {
-  title: "Cookie Policy | PMA Film & TV",
+  title: "Cookie Policy",
   description: "Cookie policy for PMA Film & TV.",
 };
 

@@ -11,6 +11,16 @@ export const london = {
   lang: "en-GB",
   otherCity: "paris",
 
+  // Shown in search results
+  description:
+    "From creative conception to post production, we are the entertainment industry's go-to agency for full service video marketing",
+
+  hero: {
+    video: "/video/clip_02.mp4", // the homepage plays this too
+    slogan: ["Growing", "Audiences"], // one entry per line
+    scrollDown: "Scroll down",
+  },
+
   logo: {
     mov: "/video/logo/london-crop-comp.mov",
     webm: "/video/logo/london-crop.webm",

@@ -12,6 +12,16 @@ export const paris = {
   lang: "fr",
   otherCity: "london",
 
+  // Shown in search results
+  description:
+    "De la création à la post-production, PMA accompagne les campagnes vidéo du cinéma et de la télévision.",
+
+  hero: {
+    video: "/video/clip_04.mp4", // the homepage plays this too
+    slogan: ["Élargir", "le public"], // one entry per line
+    scrollDown: "Faire défiler",
+  },
+
   logo: {
     mov: "/video/logo/paris-crop-comp.mov",
     webm: "/video/logo/paris-crop.webm",

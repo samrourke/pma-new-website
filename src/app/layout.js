@@ -1,7 +1,4 @@
-import NavWidget from "../../components/NavWidget/NavWidget";
-import Head from "./head";
 import { satoshi, gravity } from "./fonts";
-import PageTransition from "../../components/PageTransition/PageTransition";
 import SVGTransition from "../../components/PageTransition/SVGTransition";
 import SmoothScroll from "../../components/SmoothScroll/SmoothScroll";
 import "./globals.css";
@@ -31,7 +28,6 @@ export const viewport = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className={` ${gravity.variable}  ${satoshi.variable}`}>
-      <Head />
       <body>
         {" "}
         <SVGTransition />
