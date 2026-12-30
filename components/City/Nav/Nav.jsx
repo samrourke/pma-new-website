@@ -5,6 +5,8 @@ import styles from "./Nav.module.css";
 import MobileMenu from "./MobileMenu";
 import useNavTheme from "./useNavTheme";
 import CityLink from "../../CityLink";
+import gsap from "gsap";
+import { useEffect, useRef } from "react";
 
 function scrollToSection(id) {
   document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
@@ -14,6 +16,16 @@ function scrollToSection(id) {
 // onWorkSelect(id) scrolls to a panel in the work section
 export default function Nav({ city, onWorkSelect, currentSection }) {
   const isDark = useNavTheme();
+
+  useEffect(() => {
+    const items = document.querySelectorAll(`[data-nav-item]`);
+
+    gsap.fromTo(
+      items,
+      { opacity: 0, y: 10 },
+      { opacity: 1, y: 0, duration: 1, delay: 0.5 },
+    );
+  }, []);
 
   const links = {
     about: {
@@ -48,6 +60,7 @@ export default function Nav({ city, onWorkSelect, currentSection }) {
                 currentSection === link.id ? styles.active : ""
               }`}
               onClick={link.onClick}
+              data-nav-item
             >
               {link.label}
             </button>
