@@ -52,7 +52,7 @@ export default function Partners({ city }) {
     <section
       ref={sectionRef}
       className={styles.partners}
-      data-nav-theme="light"
+      data-nav-theme="black"
       id="partners"
     >
       <div className={styles.headerWrap}>

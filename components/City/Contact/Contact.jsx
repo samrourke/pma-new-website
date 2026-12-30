@@ -5,7 +5,7 @@ export default function Contact({ city }) {
   const { title, intro, introEnd, routes } = city.contact;
 
   return (
-    <section id="contact" className={styles.contact} data-nav-theme="dark">
+    <section id="contact" className={styles.contact} data-nav-theme="cream">
       <Header
         title={title}
         textColor="var(--city-accent)"

@@ -7,7 +7,6 @@ import { parisPhotos } from "@/data/photos";
 export const paris = {
   slug: "paris",
   tone: "paris", // page colour: a palette token from globals.css
-  ink: "offWhite", // text colour that reads on that tone
   name: "Paris",
   lang: "fr",
   otherCity: "london",
@@ -19,6 +18,7 @@ export const paris = {
   hero: {
     video: "/video/clip_04.mp4", // the homepage plays this too
     slogan: ["Élargir", "le public"], // one entry per line
+    sloganTone: "offWhite", // must read over the video
     scrollDown: "Faire défiler",
   },
 
@@ -43,8 +43,6 @@ export const paris = {
     { id: "junkets", label: "Junkets", video: "/video/press.mp4" },
     { id: "post", label: "Post-production", video: "/video/trailer.mp4" },
   ],
-  workNavTheme: "light", // nav colour over the videos: light = cream, as the blue is hard to read
-
   workText: {
     play: "Voir la vidéo",
     close: "Fermer la vidéo",

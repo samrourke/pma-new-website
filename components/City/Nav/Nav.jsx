@@ -15,7 +15,7 @@ function scrollToSection(id) {
 
 // onWorkSelect(id) scrolls to a panel in the work section
 export default function Nav({ city, onWorkSelect, currentSection }) {
-  const isDark = useNavTheme();
+  const theme = useNavTheme();
 
   useEffect(() => {
     const items = document.querySelectorAll(`[data-nav-item]`);
@@ -47,7 +47,7 @@ export default function Nav({ city, onWorkSelect, currentSection }) {
 
   return (
     <header
-      className={`${styles.wrap} ${isDark ? styles.dark : ""}`}
+      className={`${styles.wrap} ${styles[theme]}`}
       lang={city.lang}
     >
       <div className={styles.inner}>
@@ -71,7 +71,7 @@ export default function Nav({ city, onWorkSelect, currentSection }) {
           </CityLink>
         </nav>
 
-        <MobileMenu city={city} links={links} isDark={isDark} />
+        <MobileMenu city={city} links={links} isDark={theme === "cream"} />
 
         <div className={styles.logoWrap}>
           <Link href="/">

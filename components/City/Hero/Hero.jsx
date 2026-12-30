@@ -77,12 +77,15 @@ export default function Hero({ city, onWorkSelect }) {
   }, [city]);
 
   return (
-    <section id="hero" className={styles.hero} data-nav-theme="light">
+    <section id="hero" className={styles.hero} data-nav-theme="video">
       <div ref={videoSlotRef} className={styles.video} />
       <div className={styles.overlay} />
 
       <div ref={contentRef} className={styles.content}>
-        <h1 className={styles.slogan}>
+        <h1
+          className={styles.slogan}
+          style={{ color: `var(--${hero.sloganTone})` }}
+        >
           {hero.slogan.map((line) => (
             <span key={line} className={styles.line}>
               {line}{" "}

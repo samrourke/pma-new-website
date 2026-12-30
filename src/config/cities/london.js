@@ -6,7 +6,6 @@ import { londonPhotos } from "@/data/photos";
 export const london = {
   slug: "london",
   tone: "london", // page colour: a palette token from globals.css
-  ink: "offWhite", // text colour that reads on that tone
   name: "London",
   lang: "en-GB",
   otherCity: "paris",
@@ -18,6 +17,7 @@ export const london = {
   hero: {
     video: "/video/clip_02.mp4", // the homepage plays this too
     slogan: ["Growing", "Audiences"], // one entry per line
+    sloganTone: "london", // must read over the video
     scrollDown: "Scroll down",
   },
 
@@ -42,8 +42,6 @@ export const london = {
     { id: "junkets", label: "Junkets", video: "/video/press.mp4" },
     { id: "post", label: "Post", video: "/video/trailer.mp4" },
   ],
-  workNavTheme: "dark", // nav colour over the videos: dark = city colour, light = cream
-
   workText: {
     play: "Play reel",
     close: "Close video",
@@ -56,10 +54,10 @@ export const london = {
     text: [
       "PMA is a wonderful family of creative thinkers and enthusiastic do-ers. And we’re expert in bringing film and tv campaigns to life.",
       "It’s okay to say it if it’s true. We’re super good at it.",
-      "With busy offices in London and Paris, we have been the Europe’s favourite, complete and ever-friendly production solution for over 20 years. A reputation and an attitude we bring to every job, big or small.",
+      "With busy offices in London and Paris, we have been Europe’s favourite, complete and ever-friendly production solution for over 20 years. A reputation and an attitude we bring to every job, big or small.",
       { highlight: "We create. We plan. We shoot. We edit." },
       "You can see the thousands of global press junkets, world premieres, events, commercials, promos and launches we have produced online, and over the years every kind of video content from TikToks to long-form documentary.. but to save you the time trawling the internet, just drop us a line and we can tell you what we’re about.",
-      "Come on it. It’s pretty fun in here :-)",
+      "Come on in. It’s pretty fun in here :-)",
     ],
   },
 

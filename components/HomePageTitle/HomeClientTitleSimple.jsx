@@ -244,9 +244,9 @@ export default function GatewayTitleSimple() {
   function handleCityClick(e, city) {
     e.preventDefault();
     if (isTransitioning.current) return;
-    if (!activeCity) return;
 
     isTransitioning.current = true;
+    introTl.current?.kill();
 
     const selectedPanel =
       city === "london" ? londonPanelRef.current : parisPanelRef.current;
@@ -395,7 +395,13 @@ export default function GatewayTitleSimple() {
 
       <div
         className={styles.content}
-        onMouseDown={(e) => handleCityClick(e, activeCity)}
+        // By position, not activeCity: a tap has no hover to set it first
+        onMouseDown={(e) =>
+          handleCityClick(
+            e,
+            e.clientX < window.innerWidth / 2 ? "london" : "paris",
+          )
+        }
       >
         <div ref={logoWrapRef} className={styles.logoWrap}>
           <video

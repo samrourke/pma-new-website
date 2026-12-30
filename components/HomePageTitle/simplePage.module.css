@@ -208,6 +208,10 @@
 .logo{
   width: 160vw;
 }
+/* small enough to sit under each end of the logo without touching */
+.cityLink {
+  font-size: min(7vw, 2.5rem);
+}
 .cityLink:nth-child(1) {
   padding-left: 15.6vw;
 }

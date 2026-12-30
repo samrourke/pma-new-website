@@ -7,7 +7,7 @@ export default function Footer({ city }) {
   const { footer } = city;
 
   return (
-    <footer className={styles.footer}>
+    <footer className={styles.footer} data-nav-theme="accent">
       <div className={styles.logoContainer}>
         <Image
           className={styles.logo}

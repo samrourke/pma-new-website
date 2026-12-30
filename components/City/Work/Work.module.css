@@ -37,16 +37,6 @@ justify-content: flex-end;
   
 }
 
-/* Cream nav: shade the top of the video so it reads over bright footage */
-.work[data-nav-theme="light"] .panel::after {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto;
-  height: 180px;
-  background: linear-gradient(rgba(0, 0, 0, 0.65), transparent);
-  pointer-events: none;
-}
-
 .content {
   position: relative;
   transform: translateY(-10vh);

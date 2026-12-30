@@ -7,11 +7,37 @@
   background: transparent;
   pointer-events: none;
   color: var(--offWhite);
+  transition: background-color 0.2s ease;
 }
 
-/* Over a light section */
-.dark {
+/* The nav takes the colour of the section behind it, so nothing shows through */
+.accent {
+  background-color: var(--city-accent);
+}
+
+.black {
+  background-color: black;
+}
+
+.cream {
+  background-color: var(--offWhite);
   color: var(--city-accent);
+}
+
+/* Over video it stays clear, with a shade so the links read on bright footage */
+.wrap::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 180px;
+  background: linear-gradient(rgba(0, 0, 0, 0.65), transparent);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  pointer-events: none;
+}
+
+.video::before {
+  opacity: 1;
 }
 
 .inner {
@@ -60,9 +86,12 @@
   transform: translateY(10px);
 }
 
+/* A line, not the other city's colour: red and blue don't read on each other */
 .link:hover,
 .active {
-  color: var(--city-accent-alt);
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 7px;
 }
 
 /* LOGO: the video on dark backgrounds, the coloured still on light ones */
@@ -90,11 +119,11 @@
   z-index: 1;
 }
 
-.dark .logoImg {
+.cream .logoImg {
   opacity: 1;
 }
 
-.dark .logoVideo {
+.cream .logoVideo {
   opacity: 0;
 }
 

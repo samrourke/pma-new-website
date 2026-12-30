@@ -42,7 +42,7 @@ export default function About({ city }) {
     <section
       ref={sectionRef}
       className={styles.about}
-      data-nav-theme="light"
+      data-nav-theme="accent"
       id="about"
     >
       <Header

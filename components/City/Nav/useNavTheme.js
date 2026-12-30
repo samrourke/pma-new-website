@@ -2,29 +2,27 @@
 
 import { useEffect, useState } from "react";
 
-// True while a section marked data-nav-theme="dark" sits behind the nav
+/* The data-nav-theme of the section behind the nav: video, accent, black or cream.
+   Each has a matching class in Nav.module.css. */
 export default function useNavTheme() {
-  const [isDark, setIsDark] = useState(false);
+  const [theme, setTheme] = useState("video");
 
   useEffect(() => {
-    const visible = new Set();
-
     const observer = new IntersectionObserver(
       (entries) => {
-        entries.forEach(({ target, isIntersecting }) =>
-          isIntersecting ? visible.add(target) : visible.delete(target),
-        );
-        setIsDark(visible.size > 0);
+        const behind = entries.find((entry) => entry.isIntersecting);
+        if (behind) setTheme(behind.target.dataset.navTheme);
       },
-      { rootMargin: "-20% 0px -60% 0px", threshold: 0 },
+      // A thin strip through the middle of the nav
+      { rootMargin: "-5% 0px -94% 0px" },
     );
 
     document
-      .querySelectorAll('[data-nav-theme="dark"]')
+      .querySelectorAll("[data-nav-theme]")
       .forEach((section) => observer.observe(section));
 
     return () => observer.disconnect();
   }, []);
 
-  return isDark;
+  return theme;
 }

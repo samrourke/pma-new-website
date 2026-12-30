@@ -8,7 +8,7 @@ import useWorkScroll from "./useWorkScroll";
 /* Full-screen video panels that slide over each other while the section is pinned.
    The page calls ref.goToPanel(id), and onProgress reports the scroll from 0 to 1. */
 export default function Work({ city, onProgress, ref }) {
-  const { work, workText, workNavTheme } = city;
+  const { work, workText } = city;
   const sectionRef = useRef(null);
   const panelsRef = useRef([]);
   const [activeVideo, setActiveVideo] = useState(null);
@@ -23,7 +23,7 @@ export default function Work({ city, onProgress, ref }) {
         id="what"
         className={styles.work}
         ref={sectionRef}
-        data-nav-theme={workNavTheme}
+        data-nav-theme="video"
       >
         <div className={styles.stack}>
           {work.map(({ id, label, video }, i) => (
