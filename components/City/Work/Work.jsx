@@ -2,6 +2,7 @@
 
 import styles from "./Work.module.css";
 import { useEffect, useImperativeHandle, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import useWorkScroll from "./useWorkScroll";
 
 /* Full-screen video panels that slide over each other while the section is pinned.
@@ -61,6 +62,7 @@ export default function Work({ city, onProgress, ref }) {
       {activeVideo && (
         <VideoModal
           {...activeVideo}
+          lang={city.lang}
           closeLabel={workText.close}
           onClose={() => setActiveVideo(null)}
         />
@@ -69,23 +71,27 @@ export default function Work({ city, onProgress, ref }) {
   );
 }
 
-function VideoModal({ label, video, closeLabel, onClose }) {
+/* Rendered in <body>: inside <main> its z-index could never beat the nav */
+function VideoModal({ label, video, lang, closeLabel, onClose }) {
   // While open: Escape closes it and the page behind can't scroll
   useEffect(() => {
     const onKeyDown = (e) => e.key === "Escape" && onClose();
 
     document.body.style.overflow = "hidden";
+    window.__lenis?.stop(); // Lenis scrolls the page itself, ignoring overflow
     window.addEventListener("keydown", onKeyDown);
 
     return () => {
       document.body.style.overflow = "";
+      window.__lenis?.start();
       window.removeEventListener("keydown", onKeyDown);
     };
   }, [onClose]);
 
-  return (
+  return createPortal(
     <div
       className={styles.modal}
+      lang={lang}
       role="dialog"
       aria-modal="true"
       aria-label={label}
@@ -110,6 +116,7 @@ function VideoModal({ label, video, closeLabel, onClose }) {
           playsInline
         />
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
