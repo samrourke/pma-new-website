@@ -1,64 +1,38 @@
 "use client";
 
 import styles from "./page.module.css";
-import { useLayoutEffect, useRef, useState, useEffect } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import ScrollTrigger from "gsap/ScrollTrigger";
 import gsap from "gsap";
 
 import Link from "next/link";
 
-import DesktopNav from "../../../components/Paris/NavWidget/DesktopNav";
+import Nav from "../../../components/City/Nav/Nav";
+import useActiveSection from "../../../components/City/Nav/useActiveSection";
+import { cityTheme, getLocations } from "@/config/locations";
 
 import { transitionStore } from "../../../components/PageTransition/transitionstore";
 
-import Partners from "../../../components/London/Partners/Partners";
-import Footer from "../../../components/London/Footer/Footer";
-import AboutUs from "../../../components/London/AboutImageGrid/About";
-import What from "../../../components/London/What/What";
-import Contact from "../../../components/London/Contact/Contact";
+import Partners from "../../../components/City/Partners/Partners";
+import Footer from "../../../components/City/Footer/Footer";
+import About from "../../../components/City/About/About";
+import Work from "../../../components/City/Work/Work";
+import Contact from "../../../components/City/Contact/Contact";
 
 gsap.registerPlugin(ScrollTrigger);
+
+const city = getLocations("london");
 
 export default function London() {
   const heroMediaSlotRef = useRef(null);
   const heroContentRef = useRef(null);
-  const whatRef = useRef(null);
+  const workRef = useRef(null);
   const logoVidRef = useRef(null);
 
   const heroSectionRef = useRef(null);
 
-  const [activeSection, setActiveSection] = useState("hero");
-  const [scrollProgress, setScrollProgress] = useState(0);
-
-  /*set active section for Nav */
-  useEffect(() => {
-    const sections = heroSectionRef.current.querySelectorAll("section");
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visibleSection = Array.from(entries).find(
-          (entry) => entry.isIntersecting,
-        )?.target;
-        if (visibleSection) {
-          if (visibleSection.id === "what") {
-            if (scrollProgress < 0.4) {
-              setActiveSection("creative");
-            } else if (scrollProgress >= 0.4 && scrollProgress < 0.7) {
-              setActiveSection("junkets");
-            } else if (scrollProgress >= 0.7 && scrollProgress < 0.99) {
-              setActiveSection("post");
-            }
-          } else setActiveSection(visibleSection.id);
-        }
-      },
-      { root: null, threshold: 0.5 },
-    );
-
-    sections.forEach((section) => observer.observe(section));
-
-    return () => {
-      sections.forEach((section) => observer.unobserve(section));
-    };
-  }, [scrollProgress]);
+  const [workProgress, setWorkProgress] = useState(0);
+  const activeSection = useActiveSection(heroSectionRef, workProgress);
 
   useLayoutEffect(() => {
     const adoptedVideo = transitionStore.activeVideoEl;
@@ -201,7 +175,7 @@ export default function London() {
   }, []);
 
   const handleHeroNav = (panelId) => {
-    whatRef.current?.goToPanel(panelId);
+    workRef.current?.goToPanel(panelId);
   };
 
   useLayoutEffect(() => {
@@ -220,9 +194,12 @@ export default function London() {
   }, []);
 
   return (
-    <>
-      {/* <NavWidget handleNav={handleHeroNav} currentSection={activeSection} /> */}
-      <DesktopNav handleNav={handleHeroNav} currentSection={activeSection} />
+    <div style={cityTheme(city)}>
+      <Nav
+        city={city}
+        onWorkSelect={handleHeroNav}
+        currentSection={activeSection}
+      />
       <div className={styles.container} ref={heroSectionRef}>
         <main className={styles.london}>
           <section className={styles.hero} data-nav-theme="light" id="#hero">
@@ -266,27 +243,16 @@ export default function London() {
                 </div>
 
                 <div className={styles.subtextNav}>
-                  <button
-                    type="button"
-                    className={styles.subtextLink}
-                    onClick={() => handleHeroNav("creative")}
-                  >
-                    Creative
-                  </button>
-                  <button
-                    type="button"
-                    className={styles.subtextLink}
-                    onClick={() => handleHeroNav("publicity")}
-                  >
-                    Junkets
-                  </button>
-                  <button
-                    type="button"
-                    className={styles.subtextLink}
-                    onClick={() => handleHeroNav("post")}
-                  >
-                    Post
-                  </button>
+                  {city.work.map(({ id, label }) => (
+                    <button
+                      key={id}
+                      type="button"
+                      className={styles.subtextLink}
+                      onClick={() => handleHeroNav(id)}
+                    >
+                      {label}
+                    </button>
+                  ))}
                 </div>
 
                 <div className={styles.scrollCueContainer}>
@@ -302,14 +268,14 @@ export default function London() {
               </div>
             </div>
           </section>
-          <AboutUs />
-          <What ref={whatRef} handleProgress={setScrollProgress} />
+          <About city={city} />
+          <Work ref={workRef} city={city} onProgress={setWorkProgress} />
 
-          <Partners />
-          <Contact />
-          <Footer />
+          <Partners city={city} />
+          <Contact city={city} />
+          <Footer city={city} />
         </main>
       </div>
-    </>
+    </div>
   );
 }

@@ -1,0 +1,61 @@
+.partners{
+    
+    background-color: black;
+    padding: var(--padding-topbottom) var(--padding-leftright);
+    margin-top: -2px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.headerWrap{
+    width:100%;
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 5rem;
+}
+
+
+
+
+.logoGrid {
+  max-width: 1300px;
+  display: flex;
+  gap:2rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+
+  
+  
+}
+
+.logo {
+  width: 120px;
+  height:auto;
+  opacity: .95;
+  transition: opacity .3s ease;
+  filter: brightness(0) saturate(100%) invert(91%) sepia(13%) saturate(604%) hue-rotate(334deg) brightness(105%) contrast(98%);
+  /* filter:invert(1); */
+  
+}
+
+.logo:hover {
+  opacity: 1;
+}
+
+@media(max-width:1000px){
+
+    .logo{
+        max-width: 90px;
+    }
+}
+
+@media(max-width:625px){
+    /* Header has its own side padding: cancel the section's so long titles fit */
+    .headerWrap{
+        width: calc(100% + 2 * var(--padding-leftright));
+    }
+    .logo{
+        max-width: 90px;
+    }
+}

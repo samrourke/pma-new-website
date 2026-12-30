@@ -2,7 +2,7 @@
 
 import { useLayoutEffect, useRef } from "react";
 import styles from "./AboutUsStory.module.css";
-import Header from "../Header/Header";
+import Header from "../../Header/Header";
 import gsap from "gsap";
 import ScrollTrigger from "gsap/ScrollTrigger";
 import SplitText from "gsap/SplitText";

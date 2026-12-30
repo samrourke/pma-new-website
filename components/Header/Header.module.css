@@ -22,7 +22,8 @@
 
 .title {
   margin: 0;
-font-size: clamp(4rem, 10vw, 8rem);;
+  /* 14.5vw keeps the longest French words inside a phone screen */
+  font-size: clamp(min(4rem, 14.5vw), 10vw, 8rem);
   /* font-size: clamp(6rem, 10vw, 10rem); */
   line-height: 0.92;
   letter-spacing: -0.02em;

@@ -1,0 +1,142 @@
+.contact {
+  background: var(--offWhite);
+  padding-top: 5rem;
+  padding-bottom: 8rem;
+  color: var(--city-accent);
+}
+
+.inner {
+  width: 100%;
+  padding-left: var(--padding-leftright);
+  padding-right: var(--padding-leftright);
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 4rem;
+  align-items: start;
+
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  /* max-width: 40rem; */
+}
+
+.copy {
+  max-width: 34ch;
+  font-size: var(--fs-h3);
+  line-height: 1.4;
+  margin: 0;
+}
+
+.em {
+  position: relative;
+  display: inline-block;
+  font-weight: 800;
+  text-wrap: nowrap;
+}
+
+.em::after {
+  content: "";
+  position: absolute;
+  left: -5%;
+  bottom: -20%;
+  width: 104%;
+  aspect-ratio: 3/0.21;
+  transform: rotate(-2deg);
+
+  /* The brush stroke is a mask, so it takes the city colour */
+  background: var(--city-accent);
+  mask: url("/images/underline-red.png") center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+
+.routes {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid rgba(0, 71, 171, 0.18);
+}
+
+.route {
+  display: grid;
+  grid-template-columns: minmax(120px, 160px) 1fr;
+  gap: 1.5rem;
+  padding: 1.4rem 0;
+  border-bottom: 1px solid rgba(0, 71, 171, 0.18);
+  align-items: end;
+}
+
+.routeMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.routeLabel {
+  margin: 0;
+  font-family: var(--font-gravity);
+  font-size: var(--fs-h6);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.routeDescription {
+  margin: 0;
+  font-size:var(--fs-h6);
+  line-height: 1.35;
+  opacity: 0.72;
+  max-width: 22ch;
+}
+
+.link {
+  display: inline-block;
+  width: fit-content;
+  font-size: clamp(1.25rem, 2.2vw, 2.4rem);
+  line-height: 1;
+  font-family: var(--font-satoshi);
+  text-decoration: none;
+  color: var(--city-accent);
+  position: relative;
+  z-index: 0;
+  transition: color 0.35s cubic-bezier(.22,.61,.36,1);
+}
+
+.link::after {
+  content: "";
+  position: absolute;
+  left: -0.2em;
+  right: -0.2em;
+  bottom: -0.08em;
+  top: -0.08em;
+  background: var(--city-accent);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.35s cubic-bezier(.22,.61,.36,1);
+  z-index: -1;
+}
+
+.link:hover {
+  color: var(--offWhite);
+}
+
+.link:hover::after {
+  transform: scaleY(1);
+}
+
+@media (max-width: 900px) {
+  .inner {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .route {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+    align-items: start;
+  }
+
+  .routeDescription {
+    max-width: 100%;
+  }
+}

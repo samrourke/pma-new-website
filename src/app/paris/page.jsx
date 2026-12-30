@@ -1,29 +1,36 @@
 "use client";
 
 import styles from "./page.module.css";
-import { useLayoutEffect, useRef } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import ScrollTrigger from "gsap/ScrollTrigger";
 import gsap from "gsap";
 import Image from "next/image";
 import Link from "next/link";
-import NavWidget from "../../../components/Paris/NavWidget/NavWidget";
+import Nav from "../../../components/City/Nav/Nav";
+import useActiveSection from "../../../components/City/Nav/useActiveSection";
+import { cityTheme, getLocations } from "@/config/locations";
 import { transitionStore } from "../../../components/PageTransition/transitionstore";
 
-import Partners from "../../../components/Paris/Partners/Partners";
-import Footer from "../../../components/Paris/Footer/Footer";
-import AboutUs from "../../../components/Paris/AboutImageGrid/About";
-import What from "../../../components/Paris/What/What";
-import Contact from "../../../components/Paris/Contact/Contact";
+import Partners from "../../../components/City/Partners/Partners";
+import Footer from "../../../components/City/Footer/Footer";
+import About from "../../../components/City/About/About";
+import Work from "../../../components/City/Work/Work";
+import Contact from "../../../components/City/Contact/Contact";
 
 gsap.registerPlugin(ScrollTrigger);
+
+const city = getLocations("paris");
 
 export default function London() {
   const heroMediaSlotRef = useRef(null);
   const heroContentRef = useRef(null);
-  const whatRef = useRef(null);
+  const workRef = useRef(null);
   const logoVidRef = useRef(null);
 
   const heroSectionRef = useRef(null);
+
+  const [workProgress, setWorkProgress] = useState(0);
+  const activeSection = useActiveSection(heroSectionRef, workProgress);
 
   useLayoutEffect(() => {
     const adoptedVideo = transitionStore.activeVideoEl;
@@ -166,7 +173,7 @@ export default function London() {
   }, []);
 
   const handleHeroNav = (panelId) => {
-    whatRef.current?.goToPanel(panelId);
+    workRef.current?.goToPanel(panelId);
   };
 
   useLayoutEffect(() => {
@@ -185,9 +192,12 @@ export default function London() {
   }, []);
 
   return (
-    <>
-      {" "}
-      <NavWidget handleNav={handleHeroNav} />
+    <div style={cityTheme(city)}>
+      <Nav
+        city={city}
+        onWorkSelect={handleHeroNav}
+        currentSection={activeSection}
+      />
       <div className={styles.container} ref={heroSectionRef}>
         <main className={styles.paris}>
           <section className={styles.hero} data-nav-theme="light">
@@ -227,27 +237,16 @@ export default function London() {
                 <h1 className={styles.heroText}>Audiences</h1>
 
                 <div className={styles.subtextNav}>
-                  <button
-                    type="button"
-                    className={styles.subtextLink}
-                    onClick={() => handleHeroNav("creative")}
-                  >
-                    Creative
-                  </button>
-                  <button
-                    type="button"
-                    className={styles.subtextLink}
-                    onClick={() => handleHeroNav("publicity")}
-                  >
-                    Junkets
-                  </button>
-                  <button
-                    type="button"
-                    className={styles.subtextLink}
-                    onClick={() => handleHeroNav("post")}
-                  >
-                    Post
-                  </button>
+                  {city.work.map(({ id, label }) => (
+                    <button
+                      key={id}
+                      type="button"
+                      className={styles.subtextLink}
+                      onClick={() => handleHeroNav(id)}
+                    >
+                      {label}
+                    </button>
+                  ))}
                 </div>
 
                 <div className={styles.scrollCueContainer}>
@@ -268,14 +267,14 @@ export default function London() {
               </div>
             </div>
           </section>
-          <AboutUs />
-          <What ref={whatRef} />
+          <About city={city} />
+          <Work ref={workRef} city={city} onProgress={setWorkProgress} />
 
-          <Partners />
-          <Contact />
-          <Footer />
+          <Partners city={city} />
+          <Contact city={city} />
+          <Footer city={city} />
         </main>
       </div>
-    </>
+    </div>
   );
 }

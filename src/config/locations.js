@@ -1,33 +1,15 @@
-/* ============================================================
-   SERVICES  —  The single source for the four service levels.
-   Feeds the cards on the home page, each service page and the
-   sitemap, so a service only ever needs editing here.
+/* The city sites. Each one is described in ./cities: edit content there. */
 
-   Copy status
-   - `card`, `title`, `who` and `quote` come from the client copy doc
-     (quotes are word for word: don't reword them).
-   - `lead`, `signs`, `includes[].text`, `note` and `steps` are DRAFT,
-     expanded from that doc. Laurie needs to check them before launch.
-   ============================================================ */
+import { london } from "./cities/london";
+import { paris } from "./cities/paris";
 
-export const locations = [
-  {
-    slug: "london",
-    tone: "london", // page colour: a palette token from globals.css
-    ink: "offWhite", // text colour that reads on that tone
-  },
-  {
-    slug: "paris",
-    tone: "paris", // page colour: a palette token from globals.css
-    ink: "offWhite", // text colour that reads on that tone
-  },
-];
+export const locations = [london, paris];
 
-//Return the service that matches the slug
+// Returns the city for a slug, or undefined if the page isn't a city
 export const getLocations = (slug) => locations.find((s) => s.slug === slug);
 
-/* The service after this one, looping back round to the first. */
-export const getNextService = (slug) =>
-  locations[
-    (locations.findIndex((s) => s.slug === slug) + 1) % locations.length
-  ];
+// Colours for the page wrapper. Shared CSS uses these, never --london or --paris.
+export const cityTheme = (city) => ({
+  "--city-accent": `var(--${city.tone})`,
+  "--city-accent-alt": `var(--${getLocations(city.otherCity).tone})`,
+});

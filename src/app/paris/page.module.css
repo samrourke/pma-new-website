@@ -72,6 +72,7 @@
 .logoVideo{
   opacity: 0;
   will-change: opacity;
+  display: none; /* the logo is in the nav */
 }
 
 .officeTag {
